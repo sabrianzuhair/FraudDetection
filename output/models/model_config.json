@@ -1,0 +1,53 @@
+{
+  "features": [
+    "amt",
+    "amt_log",
+    "hour",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_night",
+    "age",
+    "gender_male",
+    "category",
+    "card_trx_count_prev",
+    "card_amt_mean_prev",
+    "amt_ratio_card_avg",
+    "time_since_last_trx_h",
+    "trx_count_1h",
+    "trx_count_24h",
+    "trx_count_7d",
+    "amt_sum_1h",
+    "amt_sum_24h",
+    "amt_sum_7d"
+  ],
+  "categories": [
+    "entertainment",
+    "food_dining",
+    "gas_transport",
+    "grocery_net",
+    "grocery_pos",
+    "health_fitness",
+    "home",
+    "kids_pets",
+    "misc_net",
+    "misc_pos",
+    "personal_care",
+    "shopping_net",
+    "shopping_pos",
+    "travel"
+  ],
+  "threshold": 0.5740914940834045,
+  "best_params": {
+    "max_depth": 6,
+    "scale_pos_weight": 170.0,
+    "n_trees": 640,
+    "learning_rate": 0.1
+  },
+  "thresholds_all_models": {
+    "Naive Bayes": 0.9999985909081681,
+    "Logistic Regression": 0.9769011917931563,
+    "Random Forest": 0.50949796149475,
+    "XGBoost": 0.5740914940834045
+  }
+}

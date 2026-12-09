@@ -1,0 +1,15 @@
+# Data mentah (unduh dari Kaggle) - terlalu besar untuk GitHub
+Dataset/
+
+# Data olahan - bisa dibuat ulang dengan menjalankan notebook
+output/*.parquet
+
+# File sementara Python / Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# File sistem
+.DS_Store
+Thumbs.db
+desktop.ini
