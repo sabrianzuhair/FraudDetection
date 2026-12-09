@@ -1,0 +1,27 @@
+{
+  "features": [
+    "amt",
+    "amt_log",
+    "hour",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_night",
+    "age",
+    "gender_male",
+    "distance_km",
+    "city_pop_log",
+    "category",
+    "card_trx_count_prev",
+    "card_amt_mean_prev",
+    "amt_ratio_card_avg",
+    "time_since_last_trx_h",
+    "trx_count_1h",
+    "trx_count_24h",
+    "trx_count_7d",
+    "amt_sum_1h",
+    "amt_sum_24h",
+    "amt_sum_7d"
+  ],
+  "target": "is_fraud"
+}
