@@ -11,7 +11,8 @@ Analisis 1,85 juta transaksi kartu kredit untuk menjawab tiga pertanyaan:
 | **Model terbaik** | XGBoost: PR-AUC **0,976**, precision **95,7%**, recall **91,7%** (data test) |
 | **Fraud tertangkap** | 1.968 dari 2.145 transaksi fraud; **95,8%** dari nilai kerugian |
 | **Alarm palsu** | 88 dari 553.574 transaksi normal (0,016%) |
-| **Tools** | Python, pandas, scikit-learn, XGBoost, SHAP, matplotlib, SciPy |
+| **Dashboard** | Website interaktif 5 halaman di folder [`dashboard/`](dashboard/) |
+| **Tools** | Python, pandas, scikit-learn, XGBoost, SHAP, matplotlib, SciPy, HTML/CSS/JavaScript |
 
 ---
 
@@ -40,6 +41,9 @@ Dataset (CSV)
    │
    ▼
 01 Data Cleaning ──► 02 Feature Engineering ──► 03 EDA ──► 04 Modeling ──► 05 Business Impact
+                                                                                   │
+                                                                                   ▼
+                                                              06 Dashboard Data ──► Website dashboard
 ```
 
 | Notebook | Isi |
@@ -49,6 +53,7 @@ Dataset (CSV)
 | [`03_eda`](Code/03_eda.ipynb) | 12 visualisasi, analisis fraud rate per dimensi, uji statistik + effect size |
 | [`04_modeling`](Code/04_modeling.ipynb) | Naive Bayes vs Logistic Regression vs Random Forest vs XGBoost, tuning, SHAP |
 | [`05_business_impact`](Code/05_business_impact.ipynb) | Analisis biaya, threshold optimal, simulasi blokir kartu, sensitivitas |
+| [`06_dashboard_data`](Code/06_dashboard_data.ipynb) | Ekspor angka ringkasan (19 KB JSON) untuk website dashboard |
 
 ---
 
@@ -183,6 +188,32 @@ pola fraud berubah dari waktu ke waktu.
 
 ---
 
+## Dashboard Interaktif
+
+Website statis 5 halaman (HTML, CSS, dan JavaScript tanpa framework) yang membaca
+`dashboard/data/dashboard.json` dari notebook 06.
+
+| Halaman | Interaksi |
+|---|---|
+| Overview | Filter periode (semua / 2019 / 2020): KPI dan tren bulanan ikut berubah |
+| Pola Fraud | Fraud rate per kategori / jam / umur / nominal, heatmap hari × jam, perilaku kartu, state |
+| Performa Model | Perbandingan 4 model, kurva precision–recall, SHAP, slider threshold + confusion matrix |
+| Business Impact | Slider biaya alert & alarm palsu; threshold optimal, penghematan, dan simulasi blokir kartu dihitung ulang |
+| Simulator | Isi detail transaksi → fraud rate historis dan faktor risikonya |
+
+Menjalankan di laptop:
+
+```bash
+cd dashboard
+python -m http.server 8000
+# buka http://localhost:8000
+```
+
+Website ini perlu dibuka lewat web server (bukan dobel-klik `index.html`), karena data dimuat dengan `fetch`.
+Workflow `.github/workflows/pages.yml` mempublikasikan folder `dashboard/` ke GitHub Pages setiap kali ada push ke `main`.
+
+---
+
 ## Keterbatasan
 
 - **Data simulasi.** Pola fraud lebih "rapi" daripada data nyata, jadi performa model di data transaksi
@@ -206,7 +237,7 @@ pip install pandas numpy pyarrow scipy scikit-learn xgboost shap matplotlib seab
 
 # 3. Unduh dataset dari Kaggle → simpan fraudTrain.csv & fraudTest.csv di folder Dataset/
 
-# 4. Jalankan notebook berurutan: 01 → 02 → 03 → 04 → 05 (di folder Code/)
+# 4. Jalankan notebook berurutan: 01 → 02 → 03 → 04 → 05 → 06 (di folder Code/)
 ```
 
 ## Struktur Folder
@@ -219,7 +250,9 @@ FraudDetection/
 │   ├── 02_feature_engineering.ipynb
 │   ├── 03_eda.ipynb
 │   ├── 04_modeling.ipynb
-│   └── 05_business_impact.ipynb
+│   ├── 05_business_impact.ipynb
+│   └── 06_dashboard_data.ipynb
+├── dashboard/                # website dashboard (index.html, css/, js/, data/dashboard.json)
 ├── output/
 │   ├── figures/              # semua grafik
 │   ├── models/               # model XGBoost + konfigurasi (threshold, fitur)
